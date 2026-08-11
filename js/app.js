@@ -102,7 +102,7 @@ window.addEventListener('mouseup', () => {
 document.getElementById('btn-portada').addEventListener('click', async () => {
   setEstado('Generando portada…');
   await dibujarPortada(exportCanvas, { photo: estado.photo, focal: estado.focal, credito: estado.credito });
-  const blob = await exportarWebp(exportCanvas, 220 * 1024);
+  const blob = await exportarWebp(exportCanvas, 100 * 1024);
   descargarBlob(blob, 'portada-cedetrabajo.webp');
   setEstado(`Portada lista (${Math.round(blob.size / 1024)} KB).`);
 });
@@ -112,7 +112,7 @@ document.getElementById('btn-miniatura').addEventListener('click', async () => {
   await dibujarMiniatura(exportCanvas, {
     photo: estado.photo, focal: estado.focal, titulo: estado.titulo, color: estado.color,
   });
-  const blob = await exportarWebp(exportCanvas, 180 * 1024);
+  const blob = await exportarWebp(exportCanvas, 100 * 1024);
   descargarBlob(blob, `miniatura-cedetrabajo-${estado.color}.webp`);
   setEstado(`Miniatura lista (${Math.round(blob.size / 1024)} KB).`);
 });
